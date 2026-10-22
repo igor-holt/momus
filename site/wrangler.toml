@@ -1,0 +1,18 @@
+# momus-site — MOMUS critic UI at momus.genesisconductor.com
+# Holds no secrets. Proxies /v1/critique/* to the critic isolate.
+name = "momus-site"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+
+# Custom domain — requires the genesisconductor.com zone on the same Cloudflare account.
+routes = [{ pattern = "momus.genesisconductor.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+CRITIC_ORIGIN = "momus-e2.genesisconductor.io"
+
+[observability]
+enabled = true

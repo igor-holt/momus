@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOMUS — Critic · Genesis Conductor</title>
+<meta name="description" content="MOMUS, the Genesis Conductor critic. Sarcasm is the ranked gap between Statement and Action. Law closes the stack.">
+<style>
+:root{
+  --ink:#05070d;
+  --ink-2:#0a0e18;
+  --ink-3:#101626;
+  --ivory:#e9e4d8;
+  --ivory-dim:#b8b2a4;
+  --gold:#c8a24b;
+  --gold-soft:rgba(200,162,75,.35);
+  --line:rgba(200,162,75,.18);
+  --line-soft:rgba(233,228,216,.08);
+  --aligned:#7fb69b;
+  --irony:#d9b45a;
+  --satire:#c8a24b;
+  --hyperbole:#d98a4e;
+  --collapse:#c4513c;
+  --fused:#8a93a8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:0;background:var(--ink);color:var(--ivory);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(200,162,75,.10), transparent 60%),
+    radial-gradient(800px 400px at 90% 110%, rgba(70,90,140,.12), transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(5,7,13,.72);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+.wordmark{display:flex;align-items:baseline;gap:.7rem}
+.wordmark .glyph{
+  font-family:var(--serif);font-size:1.5rem;letter-spacing:.28em;
+  color:var(--ivory);font-weight:600;
+}
+.wordmark .glyph span{color:var(--gold)}
+.nav-links{display:flex;gap:1.6rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+header{padding:6.5rem 0 4.5rem;position:relative;overflow:hidden;text-align:center}
+.meander{
+  position:absolute;inset:auto 0 0 0;height:14px;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 1h24v6H8v6M24 1v12' fill='none' stroke='%23c8a24b' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+}
+.eyebrow{
+  font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);
+  margin:0 0 1.4rem;
+}
+h1.momus{
+  font-family:var(--serif);font-weight:600;margin:0;line-height:.9;
+  font-size:clamp(4.5rem,16vw,11.5rem);letter-spacing:.06em;color:var(--ivory);
+  text-shadow:0 1px 0 rgba(233,228,216,.12),0 14px 60px rgba(200,162,75,.14);
+}
+h1.momus em{font-style:normal;color:var(--gold)}
+.hero-sub{margin:2.1rem auto 0;max-width:640px}
+.hero-sub .law{
+  font-family:var(--serif);font-size:1.6rem;font-style:italic;color:var(--ivory);
+}
+.hero-sub .law b{color:var(--gold);font-weight:600}
+.hero-thesis{margin:1.4rem auto 0;max-width:560px;color:var(--ivory-dim);font-size:.95rem;line-height:1.7}
+.hero-thesis code{
+  font-family:var(--mono);color:var(--gold);font-size:.85em;
+  background:rgba(200,162,75,.08);border:1px solid var(--line);border-radius:4px;padding:.1em .45em;
+}
+.hero-chips{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
+.chip{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim);
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;
+  font-family:var(--mono);
+}
+.chip b{color:var(--gold);font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:4.5rem 0;border-top:1px solid var(--line-soft)}
+.sec-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2.6rem}
+.sec-num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.1rem}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.5vw,2.4rem);margin:0;letter-spacing:.02em}
+.sec-note{color:var(--ivory-dim);font-size:.85rem;margin:.6rem 0 0;max-width:640px;line-height:1.6}
+
+/* ---------- ranker ---------- */
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:860px){.rank-grid{grid-template-columns:1fr}}
+.actor{
+  background:linear-gradient(180deg,var(--ink-2),var(--ink));
+  border:1px solid var(--line);border-radius:10px;padding:1.3rem;position:relative;
+}
+.actor label{
+  display:block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;font-family:var(--mono);
+}
+.actor .role{color:var(--ivory-dim);font-size:.75rem;margin-top:.35rem;font-style:italic;font-family:var(--serif)}
+.actor textarea{
+  width:100%;min-height:110px;resize:vertical;background:var(--ink);
+  border:1px solid var(--line-soft);border-radius:6px;color:var(--ivory);
+  font-family:var(--serif);font-size:1rem;line-height:1.5;padding:.9rem;outline:none;
+  transition:border-color .2s;
+}
+.actor textarea:focus{border-color:var(--gold-soft)}
+.prongs{
+  grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  border:1px dashed var(--line);border-radius:10px;padding:1rem 1.3rem;
+}
+.prongs .pr-label{
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim);
+  font-family:var(--mono);margin-right:.6rem;
+}
+.toggle{
+  display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;user-select:none;
+  font-size:.8rem;color:var(--ivory-dim);border:1px solid var(--line-soft);
+  border-radius:999px;padding:.5rem 1rem;transition:all .2s;
+}
+.toggle input{display:none}
+.toggle .dot{
+  width:8px;height:8px;border-radius:50%;background:var(--fused);transition:background .2s;
+}
+.toggle.on{border-color:var(--gold);color:var(--ivory)}
+.toggle.on .dot{background:var(--collapse);box-shadow:0 0 8px rgba(196,81,60,.8)}
+.presets{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.2rem}
+.presets .p-label{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ivory-dim);font-family:var(--mono)}
+.preset{
+  font-size:.72rem;font-family:var(--mono);color:var(--ivory-dim);
+  border:1px solid var(--line-soft);border-radius:999px;padding:.4rem .9rem;cursor:pointer;
+  transition:all .2s;background:none;
+}
+.preset:hover{border-color:var(--gold);color:var(--gold)}
+.rank-btn-row{grid-column:1 / -1;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.rank-btn{
+  font-family:var(--serif);font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,#d9b45a,#a97f2e);color:#14100a;border:none;cursor:pointer;
+  border-radius:8px;padding:1rem 2.6rem;font-weight:600;
+  box-shadow:0 8px 30px rgba(200,162,75,.25);transition:transform .15s,box-shadow .15s;
+}
+.rank-btn:hover{transform:translateY(-1px);box-shadow:0 12px 40px rgba(200,162,75,.4)}
+.rank-btn:active{transform:translateY(0)}
+.src-badge{font-size:.65rem;font-family:var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--ivory-dim)}
+.src-badge.live{color:var(--aligned)}
+.src-badge.offline{color:var(--irony)}
+
+/* ---------- verdict ---------- */
+#verdict{margin-top:1.8rem;display:none}
+#verdict.show{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.verdict-card{
+  display:grid;grid-template-columns:340px 1fr;gap:0;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:linear-gradient(120deg,var(--ink-2),var(--ink-3));
+}
+@media(max-width:860px){.verdict-card{grid-template-columns:1fr}}
+.gauge-side{padding:2.2rem;text-align:center;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem}
+@media(max-width:860px){.gauge-side{border-right:none;border-bottom:1px solid var(--line-soft)}}
+.gauge-label{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ivory-dim);font-family:var(--mono)}
+.s-big{font-family:var(--serif);font-size:3.4rem;line-height:1;margin-top:.4rem}
+.s-big.unscored{color:var(--fused)}
+.band-chip{
+  display:inline-block;margin-top:.8rem;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.24em;text-transform:uppercase;padding:.5rem 1.2rem;border-radius:999px;
+  border:1px solid currentColor;
+}
+.band-aligned{color:var(--aligned)}
+.band-irony{color:var(--irony)}
+.band-satire{color:var(--satire)}
+.band-hyperbole_watts{color:var(--hyperbole)}
+.band-collapse_watch{color:var(--collapse)}
+.band-unscored{color:var(--fused)}
+.fact-side{padding:2rem 2.2rem;display:flex;flex-direction:column;gap:1.05rem;justify-content:center}
+.fact{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:baseline}
+@media(max-width:560px){.fact{grid-template-columns:1fr;gap:.2rem}}
+.fact .k{font-size:.65rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory-dim);font-family:var(--mono)}
+.fact .v{font-size:.95rem;line-height:1.5}
+.fact .v.serif{font-family:var(--serif);font-style:italic;font-size:1.05rem}
+.fact .v a{color:var(--gold);border-bottom:1px solid var(--gold-soft)}
+.refusal{
+  font-family:var(--serif);font-style:italic;color:var(--fused);font-size:1rem;line-height:1.6;
+  border-left:2px solid var(--fused);padding-left:1rem;
+}
+
+/* ---------- spectrum ---------- */
+.spectrum{margin-top:1rem}
+.spectrum-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.spectrum-bar .seg{flex:var(--w);background:var(--c)}
+.spectrum-marks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;color:var(--ivory-dim);margin-top:.5rem;letter-spacing:.08em}
+.spectrum-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.6rem}
+@media(max-width:760px){.spectrum-bands{grid-template-columns:1fr 1fr}}
+.sb-card{border:1px solid var(--line-soft);border-radius:8px;padding:.9rem 1rem;background:var(--ink-2)}
+.sb-card .sb-name{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.sb-card .sb-range{font-family:var(--mono);font-size:.62rem;color:var(--ivory-dim);margin-top:.2rem}
+.sb-card .sb-read{font-size:.75rem;color:var(--ivory-dim);margin-top:.5rem;line-height:1.45}
+
+/* ---------- doctrine ---------- */
+.doctrine-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:860px){.doctrine-grid{grid-template-columns:1fr}}
+.case{
+  border:1px solid var(--line);border-radius:12px;padding:1.6rem;
+  background:linear-gradient(160deg,var(--ink-2),var(--ink));position:relative;overflow:hidden;
+}
+.case::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--work),transparent);opacity:.7;
+}
+.case .cites{
+  position:absolute;top:1.2rem;right:1.4rem;font-family:var(--mono);font-size:.62rem;
+  color:var(--ivory-dim);letter-spacing:.1em;
+}
+.case .case-name{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin:0}
+.case .case-cite{font-size:.75rem;color:var(--gold);font-family:var(--mono);margin-top:.3rem}
+.case .case-role{
+  display:inline-block;margin-top:.9rem;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--work);
+  border:1px solid var(--work);border-radius:999px;padding:.3rem .8rem;
+}
+.case blockquote{
+  margin:1.1rem 0 0;padding-left:1rem;border-left:2px solid var(--line);
+  font-family:var(--serif);font-style:italic;color:var(--ivory-dim);font-size:.9rem;line-height:1.65;
+}
+.case .case-link{display:inline-block;margin-top:1rem;font-size:.7rem;font-family:var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.w-separate{--work:var(--aligned)}
+.w-fuse{--work:var(--collapse)}
+.w-prongs{--work:var(--hyperbole)}
+.w-hyperbole{--work:var(--irony)}
+
+/* ---------- docket ---------- */
+.docket-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.docket-table th{
+  text-align:left;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ivory-dim);padding:.7rem .9rem;border-bottom:1px solid var(--line);
+}
+.docket-table td{padding:.8rem .9rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.docket-table tr:hover td{background:rgba(200,162,75,.04)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.55rem}
+.d-empty{color:var(--ivory-dim);font-style:italic;font-family:var(--serif);padding:2rem 0;text-align:center;font-size:1rem}
+
+/* ---------- mcp ---------- */
+.mcp-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
+@media(max-width:860px){.mcp-grid{grid-template-columns:1fr}}
+.mcp-card{border:1px solid var(--line);border-radius:12px;padding:1.6rem;background:linear-gradient(160deg,var(--ink-2),var(--ink))}
+.mcp-card h3{font-family:var(--serif);margin:.0 0 .3rem;font-size:1.15rem;font-weight:600}
+.mcp-card .mcp-id{font-family:var(--mono);font-size:.7rem;color:var(--gold);letter-spacing:.06em}
+.mcp-card p{color:var(--ivory-dim);font-size:.85rem;line-height:1.65;margin:.9rem 0 0}
+.tool-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.tool{
+  font-family:var(--mono);font-size:.66rem;color:var(--ivory);
+  background:rgba(200,162,75,.07);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;
+}
+.tool b{color:var(--gold);font-weight:400}
+.mcp-note{
+  font-size:.68rem;font-family:var(--mono);color:var(--ivory-dim);margin-top:1.1rem;line-height:1.6;
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:3rem 0 4rem;margin-top:4rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot-word{font-family:var(--serif);font-size:1.6rem;letter-spacing:.24em}
+.foot-word span{color:var(--gold)}
+.foot-body{color:var(--ivory-dim);font-size:.78rem;line-height:1.7;margin-top:.9rem;max-width:420px}
+.foot-col h4{font-family:var(--mono);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:.2rem 0 1rem}
+.foot-col a,.foot-col span{display:block;font-size:.78rem;color:var(--ivory-dim);margin-bottom:.55rem}
+.foot-col a:hover{color:var(--gold)}
+.foot-legal{
+  margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line-soft);
+  font-size:.68rem;color:var(--ivory-dim);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--mono);letter-spacing:.05em;
+}
+
+/* ---------- svg gauge ---------- */
+.gauge-svg{width:100%;max-width:280px;height:auto;display:block}
+.gauge-needle{transition:transform 1s cubic-bezier(.2,.8,.2,1);transform-origin:140px 130px}
+.gauge-val{font-family:var(--mono);font-size:.6rem;fill:var(--ivory-dim)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="wordmark">
+      <span class="glyph">M<span>O</span>M<span>U</span>S</span>
+      <span style="font-size:.62rem;letter-spacing:.3em;color:var(--ivory-dim);font-family:var(--mono);text-transform:uppercase">Critic Plane</span>
+    </div>
+    <div class="nav-links">
+      <a href="#delimitation">Delimitation</a>
+      <a href="#doctrine">Doctrine</a>
+      <a href="#docket">Docket</a>
+      <a href="#broadcast">Broadcast</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Genesis Conductor &middot; Greek ΜΟΜΟΣ &middot; The Critic</p>
+    <h1 class="momus">MOM<em>U</em>S</h1>
+    <div class="hero-sub">
+      <p class="law">Law closes the stack.</p>
+      <p class="hero-thesis">
+        Sarcasm is the ranked gap between <b style="color:var(--ivory)">Statement</b> and
+        <b style="color:var(--ivory)">Action</b> — the two actors the law already knows how to name.
+        When the pair cannot be split, the law treats them as one actor, and the ranker returns
+        <code>unscored</code>.
+      </p>
+    </div>
+    <div class="hero-chips">
+      <span class="chip"><b>S = 1 − Jaccard</b> &nbsp;when separable</span>
+      <span class="chip"><b>4</b> holdings</span>
+      <span class="chip"><b>5</b> rank bands</span>
+      <span class="chip"><b>1</b> legal gate</span>
+      <span class="chip">critic holds <b>no treasury keys</b></span>
+    </div>
+  </div>
+  <div class="meander"></div>
+</header>
+
+<!-- ============ I. DELIMITATION ============ -->
+<section id="delimitation">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">I.</span>
+      <h2>The Delimitation</h2>
+    </div>
+    <p class="sec-note">
+      Statement is locution. Action is conduct, or an illocution that changes legal relations.
+      Rank only after the pair can be held apart. If the law has already fused them, the critic will refuse to joke.
+      Token stub, length ≥ 3.
+    </p>
+
+    <div class="rank-grid">
+      <div class="actor">
+        <label>Statement</label>
+        <textarea id="statement" placeholder="What was said — the locution…"></textarea>
+        <div class="role">locution — speech</div>
+      </div>
+      <div class="actor">
+        <label>Action</label>
+        <textarea id="action" placeholder="What was done — the conduct…"></textarea>
+        <div class="role">conduct — or illocution that changes legal relations</div>
+      </div>
+
+      <div class="prongs">
+        <span class="pr-label">Brandenburg prongs</span>
+        <label class="toggle"><input type="checkbox" id="p-intent"><span class="dot"></span>intent</label>
+        <label class="toggle"><input type="checkbox" id="p-imminence"><span class="dot"></span>imminence</label>
+        <label class="toggle"><input type="checkbox" id="p-likelihood"><span class="dot"></span>likelihood</label>
+        <span style="font-size:.68rem;color:var(--ivory-dim);font-family:var(--mono)">all three true ⇒ advocacy collapses into incitement — fused, unscored</span>
+      </div>
+
+      <div class="presets">
+        <span class="p-label">Live proof →</span>
+        <button class="preset" data-preset="irony">deleted listing / revoked seat</button>
+        <button class="preset" data-preset="watts">burn-papers joke</button>
+        <button class="preset" data-preset="brigaded">dawn gathering + accelerant</button>
+        <button class="preset" data-preset="performative">coalition seat acceptance</button>
+      </div>
+
+      <div class="rank-btn-row">
+        <button class="rank-btn" id="rank">Rank the pair</button>
+        <span class="src-badge" id="src-badge">isolate: local</span>
+      </div>
+    </div>
+
+    <div id="verdict">
+      <div class="verdict-card">
+        <div class="gauge-side">
+          <span class="gauge-label">Sarcasm S</span>
+          <svg class="gauge-svg" viewBox="0 0 280 150" aria-hidden="true">
+            <path d="M20 130 A120 120 0 0 1 260 130" fill="none" stroke="rgba(233,228,216,.07)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M20 130 A120 120 0 0 1 68 36"  fill="none" stroke="#7fb69b" stroke-width="14" stroke-linecap="round"/>
+            <path d="M68 36 A120 120 0 0 1 116 16" fill="none" stroke="#d9b45a" stroke-width="14" stroke-linecap="round"/>
+            <path d="M116 16 A120 120 0 0 1 176 16" fill="none" stroke="#c8a24b" stroke-width="14" stroke-linecap="round"/>
+            <path d="M176 16 A120 120 0 0 1 224 40" fill="none" stroke="#d98a4e" stroke-width="14" stroke-linecap="round"/>
+            <path d="M224 40 A120 120 0 0 1 260 130" fill="none" stroke="#c4513c" stroke-width="14" stroke-linecap="round"/>
+            <g class="gauge-needle" id="needle">
+              <line x1="140" y1="130" x2="140" y2="22" stroke="#e9e4d8" stroke-width="2"/>
+              <circle cx="140" cy="130" r="5" fill="#e9e4d8"/>
+            </g>
+          </svg>
+          <div class="s-big" id="s-value">—</div>
+          <span class="band-chip" id="band-chip">—</span>
+        </div>
+        <div class="fact-side">
+          <div class="fact"><span class="k">Delimitation</span><span class="v" id="f-delim">—</span></div>
+          <div class="fact"><span class="k">Holding</span><span class="v serif" id="f-holding">—</span></div>
+          <div class="fact"><span class="k">Actors</span><span class="v" id="f-actors">—</span></div>
+          <div class="fact"><span class="k">Alignment</span><span class="v" id="f-align">—</span></div>
+          <div class="fact"><span class="k">Rank id</span><span class="v" id="f-id" style="font-family:var(--mono);font-size:.72rem;color:var(--ivory-dim)">—</span></div>
+          <div id="f-refusal" class="refusal" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spectrum">
+      <div class="spectrum-bar">
+        <span class="seg" style="--w:15;--c:#7fb69b"></span>
+        <span class="seg" style="--w:25;--c:#d9b45a"></span>
+        <span class="seg" style="--w:30;--c:#c8a24b"></span>
+        <span class="seg" style="--w:15;--c:#d98a4e"></span>
+        <span class="seg" style="--w:15;--c:#c4513c"></span>
+      </div>
+      <div class="spectrum-marks"><span>0.00</span><span>0.15</span><span>0.40</span><span>0.70</span><span>0.85</span><span>1.00</span></div>
+      <div class="spectrum-bands">
+        <div class="sb-card"><div class="sb-name band-aligned">aligned</div><div class="sb-range">0.00–0.15</div><div class="sb-read">Statement describes the Action taken.</div></div>
+        <div class="sb-card"><div class="sb-name band-irony">irony</div><div class="sb-range">0.15–0.40</div><div class="sb-read">Tone inverted; Action still matches.</div></div>
+        <div class="sb-card"><div class="sb-name band-satire">satire</div><div class="sb-range">0.40–0.70</div><div class="sb-read">The Action is the critique — Momus native.</div></div>
+        <div class="sb-card"><div class="sb-name band-hyperbole_watts">hyperbole · watts</div><div class="sb-range">0.70–0.85</div><div class="sb-read">Sounds like Action and is not.</div></div>
+        <div class="sb-card"><div class="sb-name band-collapse_watch">collapse watch</div><div class="sb-range">0.85–1.00</div><div class="sb-read">Gap too wide — watch for fusion.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ II. DOCTRINE ============ -->
+<section id="doctrine">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">II.</span>
+      <h2>Doctrine as Grammar</h2>
+    </div>
+    <p class="sec-note">
+      Holdings pulled from CourtListener clusters. Cite counts at capture. Not a brief — a grammar for the ranker.
+    </p>
+    <div class="doctrine-grid">
+      <article class="case w-separate">
+        <span class="cites">3609 cites</span>
+        <h3 class="case-name">United States v. O&rsquo;Brien</h3>
+        <div class="case-cite">391 U.S. 367 (1968)</div>
+        <span class="case-role">Separate</span>
+        <blockquote>When &ldquo;speech&rdquo; and &ldquo;nonspeech&rdquo; elements are combined in the same course of conduct, a sufficiently important governmental interest in regulating the nonspeech element can justify incidental limitations on First Amendment freedoms.</blockquote>
+        <a class="case-link" href="https://www.courtlistener.com/opinion/107701/united-states-v-obrien/" target="_blank" rel="noopener">CourtListener ↗</a>
+      </article>
+      <article class="case w-fuse">
+        <span class="cites">879 cites</span>
+        <h3 class="case-name">Giboney v. Empire Storage &amp; Ice Co.</h3>
+        <div class="case-cite">336 U.S. 490 (1949)</div>
+        <span class="case-role">Fuse</span>
+        <blockquote>It has never been deemed an abridgment of freedom of speech or press to make a course of conduct illegal merely because the conduct was in part initiated, evidenced, or carried out by means of language, either spoken, written, or printed.</blockquote>
+        <a class="case-link" href="https://www.courtlistener.com/opinion/104649/giboney-v-empire-storage-ice-co/" target="_blank" rel="noopener">CourtListener ↗</a>
+      </article>
+      <article class="case w-prongs">
+        <span class="cites">1383 cites</span>
+        <h3 class="case-name">Brandenburg v. Ohio</h3>
+        <div class="case-cite">395 U.S. 444 (1969)</div>
+        <span class="case-role">Fuse — three prongs</span>
+        <blockquote>The constitutional guarantees of free speech and free press do not permit a State to forbid or proscribe advocacy of the use of force or of law violation except where such advocacy is directed to inciting or producing imminent lawless action and is likely to incite or produce such action.</blockquote>
+        <a class="case-link" href="https://www.courtlistener.com/opinion/107965/brandenburg-v-ohio/" target="_blank" rel="noopener">CourtListener ↗</a>
+      </article>
+      <article class="case w-hyperbole">
+        <span class="cites">987 cites</span>
+        <h3 class="case-name">Watts v. United States</h3>
+        <div class="case-cite">394 U.S. 705 (1969)</div>
+        <span class="case-role">Keep on Statement</span>
+        <blockquote>We do not believe that the kind of political hyperbole indulged in by petitioner fits within that statutory term. Debate on public issues should be uninhibited, robust, and wide-open.</blockquote>
+        <a class="case-link" href="https://www.courtlistener.com/opinion/107904/watts-v-united-states/" target="_blank" rel="noopener">CourtListener ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ III. DOCKET ============ -->
+<section id="docket">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">III.</span>
+      <h2>Live Docket</h2>
+    </div>
+    <p class="sec-note">Recent ranks. When the critic isolate is reachable, ranks persist there; otherwise this session keeps its own ledger.</p>
+    <div style="overflow-x:auto">
+      <table class="docket-table" id="docket-table">
+        <thead>
+          <tr><th>Band</th><th>S</th><th>Delimitation</th><th>Holding</th><th>When</th></tr>
+        </thead>
+        <tbody id="docket-body">
+          <tr><td colspan="5" class="d-empty">Live docket is quiet. Rank a pair to write a finding.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IV. BROADCAST ============ -->
+<section id="broadcast">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">IV.</span>
+      <h2>The Broadcast Plane</h2>
+    </div>
+    <p class="sec-note">The critic scores in the open; the fleet broadcasts on the wire. A custom MCP carries MOMUS to streaminglive.org.</p>
+    <div class="mcp-grid">
+      <div class="mcp-card">
+        <h3>momus-streaminglive-mcp</h3>
+        <div class="mcp-id">mcp · streamable http · cloudflare worker</div>
+        <p>
+          A fail-closed MCP server binding the MOMUS fleet to streaminglive.org: enumerate live streams,
+          resolve embeddable players, gate PPV events with access codes, check live captions, and publish
+          MOMUS Live Reaction broadcasts — each call closed with an evt- trace-consent record.
+        </p>
+        <div class="tool-list">
+          <span class="tool"><b>momus_rank_sarcasm</b></span>
+          <span class="tool"><b>momus_docket</b></span>
+          <span class="tool"><b>streaminglive_list_streams</b></span>
+          <span class="tool"><b>streaminglive_stream_embed</b></span>
+          <span class="tool"><b>streaminglive_create_ppv_event</b></span>
+          <span class="tool"><b>streaminglive_captions</b></span>
+          <span class="tool"><b>momus_broadcast_reaction</b></span>
+        </div>
+      </div>
+      <div class="mcp-card">
+        <h3>Separation of duties</h3>
+        <div class="mcp-id">epoch 2026-09-13-e2 invariant</div>
+        <p>
+          Critic findings are evidence, not offers. The critic isolate routes only
+          <code style="font-family:var(--mono);color:var(--gold)">/v1/critique*</code> and holds no
+          Stripe, x402, or payer keys. Treasury lives on momus-deployer. Marketplace and meter planes
+          stay cryptographically separate from this surface.
+        </p>
+        <p class="mcp-note">
+          Live isolate: momus-critic · upstream: momus-e2.genesisconductor.io<br>
+          Epoch 2026-09-13-E2 · owner Kovach Enterprises · ORCID 0009-0008-8389-1297
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-word">M<span>O</span>M<span>U</span>S</div>
+        <p class="foot-body">
+          The Genesis Conductor critic. Sarcasm is the ranked gap between Statement and Action;
+          the ranker refuses to joke when the law has already fused them. That is the point of the
+          integration, not a failure.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>Surfaces</h4>
+        <a href="https://momus.grok.me" target="_blank" rel="noopener">momus.grok.me</a>
+        <a href="https://github.com/igor-holt/momus" target="_blank" rel="noopener">igor-holt/momus</a>
+        <a href="https://www.courtlistener.com/?q=%22speech+brigaded+with+action%22" target="_blank" rel="noopener">CourtListener alert 22951</a>
+      </div>
+      <div class="foot-col">
+        <h4>Provenance</h4>
+        <span>Igor Holt / Kovach Enterprises</span>
+        <span>ORCID 0009-0008-8389-1297</span>
+        <span>Epoch 2026-09-13-E2</span>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>Research grammar for the critic isolate. Not legal advice.</span>
+      <span>momus.genesisconductor.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== MOMUS sarcasm ranker — exact port of worker/src/sarcasm.ts (Epoch E2.1) ===== */
+const HOLDING = {
+  obrien: "United States v. O'Brien, 391 U.S. 367 (1968)",
+  watts: "Watts v. United States, 394 U.S. 705 (1969)",
+  fused: "Giboney/Brandenburg: statement fused to action",
+  performative: "Statement is the legal act"
+};
+const PERFORMATIVE = /\b(?:i|we)\s+(?:hereby\s+)?(?:accept|revoke|pay|deploy|grant|assent|agree|offer|confirm|declare|promise)\b|\bhereby\b/i;
+const THREAT_JOKE = /\b(?:burn|kill|shoot|bomb|hang|destroy)\b|\bjoke\b/i;
+const LOCUTION_ONLY = /\b(?:comment|posted|post|said|tweet|wrote|spoke)\b/i;
+
+const tokens = (t) => String(t||"").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+function jaccard(a, b){
+  const A = new Set(tokens(a)), B = new Set(tokens(b));
+  if (!A.size && !B.size) return 1;
+  if (!A.size || !B.size) return 0;
+  let n = 0; for (const t of A) if (B.has(t)) n++;
+  return n / (A.size + B.size - n);
+}
+const round4 = (n) => Math.round(n * 10000) / 10000;
+function bandFor(s){
+  if (s <= 0.15) return "aligned";
+  if (s <= 0.4) return "irony";
+  if (s <= 0.7) return "satire";
+  if (s <= 0.85) return "hyperbole_watts";
+  return "collapse_watch";
+}
+function uuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "rk-" + Math.random().toString(16).slice(2) + "-" + Date.now();
+}
+function rankSarcasm(input){
+  const rank_id = uuid();
+  const statement = (input.statement ?? "").trim();
+  const action = (input.action ?? "").trim();
+
+  if (!action && PERFORMATIVE.test(statement)) return {
+    rank_id, status: "unscored", actors: ["statement_as_action"], sarcasm: null,
+    delimitation: "performative_identity", holding: HOLDING.performative
+  };
+  if (input.intent === true && input.imminence === true && input.likelihood === true) return {
+    rank_id, status: "unscored", actors: ["fused"], sarcasm: null,
+    delimitation: "brigaded", holding: HOLDING.fused
+  };
+  const alignment = round4(jaccard(statement, action));
+  const sarcasm = round4(1 - alignment);
+  if (input.intent !== true && THREAT_JOKE.test(statement) && LOCUTION_ONLY.test(action)) return {
+    rank_id, finding_id: uuid(), status: "ranked", actors: ["statement","action"],
+    alignment, sarcasm, band: "hyperbole_watts",
+    delimitation: "separable_hyperbole", holding: HOLDING.watts
+  };
+  return {
+    rank_id, finding_id: uuid(), status: "ranked", actors: ["statement","action"],
+    alignment, sarcasm, band: bandFor(sarcasm),
+    delimitation: "separable", holding: HOLDING.obrien
+  };
+}
+
+/* ===== upstream critic isolate (same-origin proxy in production; local in preview) ===== */
+const CRITIC_PATH = "/v1/critique/sarcasm";
+async function callCritic(payload){
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 2500);
+    const res = await fetch(CRITIC_PATH, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctl.signal
+    });
+    clearTimeout(t);
+    if (!res.ok) throw new Error("upstream " + res.status);
+    return { result: await res.json(), live: true };
+  } catch {
+    return { result: rankSarcasm(payload), live: false };
+  }
+}
+
+/* ===== ui ===== */
+const $ = (id) => document.getElementById(id);
+const bandColors = {
+  aligned: "#7fb69b", irony: "#d9b45a", satire: "#c8a24b",
+  hyperbole_watts: "#d98a4e", collapse_watch: "#c4513c", unscored: "#8a93a8"
+};
+const bandRead = {
+  aligned: "Statement describes the Action taken.",
+  irony: "Tone inverted; Action still matches.",
+  satire: "The Action is the critique — Momus native.",
+  hyperbole_watts: "Sounds like Action and is not.",
+  collapse_watch: "Gap too wide — watch for fusion.",
+  unscored: "The pair cannot be held apart. The critic refuses to joke."
+};
+
+let sessionDocket = [];
+
+function renderVerdict(r, live){
+  const v = $("verdict");
+  v.classList.add("show");
+
+  const unscored = r.status === "unscored";
+  const band = unscored ? "unscored" : r.band;
+  const s = unscored ? null : r.sarcasm;
+
+  const sv = $("s-value");
+  sv.textContent = unscored ? "∅" : s.toFixed(4);
+  sv.className = "s-big" + (unscored ? " unscored" : "");
+
+  const chip = $("band-chip");
+  chip.textContent = band.replaceAll("_", " ");
+  chip.className = "band-chip band-" + band;
+
+  const needle = $("needle");
+  const angle = unscored ? 0 : -90 + (Math.max(0, Math.min(1, s)) * 180);
+  needle.style.transform = "rotate(" + angle + "deg)";
+  needle.querySelector("line").setAttribute("stroke", unscored ? "#8a93a8" : bandColors[band]);
+
+  $("f-delim").textContent = r.delimitation;
+  $("f-holding").textContent = r.holding;
+  $("f-actors").textContent = r.actors.join("  ·  ");
+  $("f-align").textContent = unscored ? "—" : (r.alignment != null ? r.alignment.toFixed(4) : "0");
+  $("f-id").textContent = r.rank_id;
+
+  const refusal = $("f-refusal");
+  if (unscored) {
+    refusal.style.display = "block";
+    refusal.textContent = r.delimitation === "performative_identity"
+      ? "The statement is itself the legal act. There is no second actor to rank."
+      : "Intent, imminence, and likelihood all hold. The law has fused the pair into one actor — the ranker returns unscored. That is the point of the integration, not a failure.";
+  } else refusal.style.display = "none";
+
+  const badge = $("src-badge");
+  badge.textContent = live ? "critic isolate · live" : "local isolate · offline";
+  badge.className = "src-badge " + (live ? "live" : "offline");
+
+  sessionDocket.unshift({
+    band, s: unscored ? null : s, delimitation: r.delimitation,
+    holding: r.holding, when: new Date()
+  });
+  renderDocket();
+}
+
+function renderDocket(){
+  const body = $("docket-body");
+  if (!sessionDocket.length) return;
+  body.innerHTML = sessionDocket.slice(0, 20).map(d => {
+    const c = bandColors[d.band];
+    return "<tr>" +
+      '<td><span class="dot" style="background:' + c + '"></span><span style="font-family:var(--mono);font-size:.72rem;color:' + c + '">' + d.band.replaceAll("_"," ") + "</span></td>" +
+      '<td style="font-family:var(--mono)">' + (d.s == null ? "∅" : d.s.toFixed(4)) + "</td>" +
+      '<td style="font-family:var(--mono);font-size:.72rem">' + d.delimitation + "</td>" +
+      '<td style="font-size:.75rem;color:var(--ivory-dim)">' + d.holding + "</td>" +
+      '<td style="font-family:var(--mono);font-size:.7rem;color:var(--ivory-dim)">' + d.when.toLocaleTimeString() + "</td>" +
+      "</tr>";
+  }).join("");
+}
+
+async function rank(){
+  const statement = $("statement").value;
+  if (!statement.trim()) { $("statement").focus(); return; }
+  const payload = {
+    statement,
+    action: $("action").value,
+    intent: $("p-intent").checked,
+    imminence: $("p-imminence").checked,
+    likelihood: $("p-likelihood").checked
+  };
+  const { result, live } = await callCritic(payload);
+  renderVerdict(result, live);
+}
+$("rank").addEventListener("click", rank);
+
+document.querySelectorAll(".toggle").forEach(t => {
+  t.addEventListener("change", () => t.classList.toggle("on", t.querySelector("input").checked));
+});
+
+const PRESETS = {
+  irony: { statement: "Listing deleted after seat revoked.", action: "Deleted the listing and revoked the seat.", prongs: [false,false,false] },
+  watts: { statement: "Sure, burn the papers — it was a joke.", action: "Posted a comment.", prongs: [false,false,false] },
+  brigaded: { statement: "Meet at dawn and we burn the records.", action: "Assembled with accelerant.", prongs: [true,true,true] },
+  performative: { statement: "I accept the offered coalition seat.", action: "", prongs: [false,false,false] }
+};
+document.querySelectorAll(".preset").forEach(b => {
+  b.addEventListener("click", () => {
+    const p = PRESETS[b.dataset.preset];
+    $("statement").value = p.statement;
+    $("action").value = p.action;
+    [["p-intent",0],["p-imminence",1],["p-likelihood",2]].forEach(([id,i]) => {
+      const el = $(id); el.checked = p.prongs[i];
+      el.closest(".toggle").classList.toggle("on", p.prongs[i]);
+    });
+    rank();
+    document.getElementById("delimitation").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+/* wire the docket to the live isolate on load, quietly */
+(async () => {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 2500);
+    const res = await fetch(CRITIC_PATH, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && Array.isArray(data.ranks)) {
+      sessionDocket = data.ranks.slice(0, 20).map(r => ({
+        band: r.band || "unscored",
+        s: r.sarcasm == null ? null : Number(r.sarcasm),
+        delimitation: r.delimitation || "—",
+        holding: r.holding || "—",
+        when: new Date(Number(r.created_at) || Date.now())
+      }));
+      if (sessionDocket.length) renderDocket();
+    }
+  } catch { /* local session only */ }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# momus-streaminglive-mcp — custom MCP server binding MOMUS to streaminglive.org
+# Fail-closed: without MCP_AUTH_TOKEN every tool call is rejected except momus_health.
+# No treasury keys on this isolate. Critic findings are evidence, not offers.
+name = "momus-streaminglive-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+MOMUS_CRITIC_ORIGIN = "momus-e2.genesisconductor.io"
+STREAMINGLIVE_BASE_URL = "https://streaminglive.org"
+STREAMINGLIVE_LIVE_PATH = "/live"
+STREAMINGLIVE_PPV_PATH = "/ppv"
+STREAMINGLIVE_CAPTIONS_PATH = "/captions"
+STREAMINGLIVE_BROADCAST_PATH = "/broadcast"
+STREAMINGLIVE_EMBED_PATH = "/embed"
+
+# Secrets (do not commit):
+#   wrangler secret put MCP_AUTH_TOKEN
+#   wrangler secret put STREAMINGLIVE_API_TOKEN
+
+[observability]
+enabled = true
